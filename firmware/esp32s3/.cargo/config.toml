@@ -1,0 +1,15 @@
+[build]
+target = "xtensa-esp32s3-none-elf"
+
+[target.xtensa-esp32s3-none-elf]
+runner = "espflash flash --monitor"
+rustflags = ["-C", "link-arg=-Wl,-Tlinkall.x", "-C", "link-arg=-nostartfiles"]
+
+[unstable]
+build-std = ["core"]
+
+[env]
+# The generic Xtensa compiler that `cc` selects does not know the SIMD instructions of the S3.
+CC_xtensa_esp32s3_none_elf = "xtensa-esp32s3-elf-gcc"
+# The C kernels in flash call `memcpy` in ROM, which is out of range of a short call.
+CFLAGS_xtensa_esp32s3_none_elf = "-mlongcalls"
