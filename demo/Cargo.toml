@@ -1,0 +1,13 @@
+[package]
+name = "depth-demo"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+depth-anything = { path = ".." }
+eframe = "0.38.0"
+nokhwa = { version = "0.10.11", features = ["input-native"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+v4l = "0.14.0"

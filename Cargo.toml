@@ -1,0 +1,30 @@
+[package]
+name = "depth-anything"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+description = "Monocular depth inference for cheap cameras, without std or a heap"
+publish = false
+
+[features]
+# ESP-NN kernels, which use the SIMD instructions of the ESP32-S3.
+esp-nn = ["nanoglia/esp-nn"]
+
+[dependencies]
+nanoglia = { version = "0.3.1", default-features = false, features = [
+    "cmsis-nn",
+    "kernels",
+    "op-add",
+    "op-conv-2d",
+    "op-depthwise-conv-2d",
+    "op-pad",
+    "op-relu",
+    "op-resize-bilinear",
+] }
+
+[dev-dependencies]
+bytemuck = "1.25.2"
+
+[workspace]
+members = ["demo"]
+exclude = ["firmware"]
