@@ -1,0 +1,3 @@
+target/
+# Downloaded weights, photos and converted models: see tools/convert.py.
+/models/
